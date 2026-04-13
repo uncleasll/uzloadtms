@@ -13,7 +13,6 @@ from app.models.models import (
 )
 from datetime import date, datetime
 
-Base.metadata.create_all(bind=engine)
 db = SessionLocal()
 
 try:
