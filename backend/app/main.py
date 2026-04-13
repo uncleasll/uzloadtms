@@ -9,7 +9,7 @@ from app.api.v1 import api_router
 
 # Auto-create tables on startup (safe for production — does not drop existing data)
 # Migrations are handled by Alembic: run `alembic upgrade head` before first deploy
-models.Base.metadata.create_all(bind=engine)
+
 os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
 
 app = FastAPI(
