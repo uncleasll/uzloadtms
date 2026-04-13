@@ -7,10 +7,10 @@ from app.db.session import engine
 from app.models import models
 from app.api.v1 import api_router
 
-# Auto-create tables on startup (safe for production — does not drop existing data)
-# Migrations are handled by Alembic: run `alembic upgrade head` before first deploy
-
 os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
+
+# TEZ ISHLATISH UCHUN
+models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="uzLoads TMS API",
@@ -29,7 +29,6 @@ app.add_middleware(
 )
 
 app.include_router(api_router)
-
 
 @app.get("/health")
 def health():
