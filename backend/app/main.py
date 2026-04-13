@@ -33,3 +33,10 @@ app.include_router(api_router)
 @app.get("/health")
 def health():
     return {"status": "ok", "service": "uzLoads TMS API", "version": "1.0.0"}
+
+@app.get("/seed")
+def run_seed():
+    import importlib
+    import app.seed
+    importlib.reload(app.seed)
+    return {"status": "seed executed"}
